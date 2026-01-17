@@ -15,6 +15,16 @@ import { CookieConsentBanner } from '@/components/cookie-consent-banner';
 export const metadata: Metadata = {
   title: 'Jaidyblog',
   description: 'Your source for in-depth analysis and untold stories.',
+  manifest: '/manifest.json',
+  themeColor: '#0a0a0a',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Jaidyblog',
+  },
+  formatDetection: {
+    telephone: false,
+  },
 };
 
 export default function RootLayout({
@@ -22,10 +32,32 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <html lang="en">
-      <body className="antialiased">
-        <Script
+return (
+      <html lang="en">
+        <head>
+          <link rel="apple-touch-icon" href="/icons/icon-192x192.svg" />
+          <meta name="apple-mobile-web-app-capable" content="yes" />
+          <meta name="mobile-web-app-capable" content="yes" />
+        </head>
+        <body className="antialiased">
+          <Script
+            id="pwa-service-worker"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: `
+                if ('serviceWorker' in navigator) {
+                  window.addEventListener('load', function() {
+                    navigator.serviceWorker.register('/sw.js').then(function(registration) {
+                      console.log('SW registered: ', registration);
+                    }).catch(function(error) {
+                      console.log('SW registration failed: ', error);
+                    });
+                  });
+                }
+              `,
+            }}
+          />
+          <Script
           id="orchids-browser-logs"
           src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/scripts/orchids-browser-logs.js"
           strategy="afterInteractive"
