@@ -1,0 +1,142 @@
+[
+  {
+    "id": "twitter",
+    "name": "Twitter / X",
+    "description": "Connect your X account to automatically share new posts when they are published.",
+    "icon": "Bird",
+    "category": "Social Media",
+    "installed": true,
+    "connected": false,
+    "enabled": false
+  },
+  {
+    "id": "facebook",
+    "name": "Facebook",
+    "description": "Connect your Facebook Page to share new posts and engage with your community.",
+    "icon": "Share2",
+    "category": "Social Media",
+    "installed": true,
+    "connected": false,
+    "enabled": false
+  },
+  {
+    "id": "instagram",
+    "name": "Instagram",
+    "description": "Share your blog posts to Instagram with automated image and caption generation.",
+    "icon": "Camera",
+    "category": "Social Media",
+    "installed": true,
+    "connected": false,
+    "enabled": false
+  },
+  {
+    "id": "linkedin",
+    "name": "LinkedIn",
+    "description": "Publish posts to your LinkedIn profile or company page automatically.",
+    "icon": "Briefcase",
+    "category": "Social Media",
+    "installed": true,
+    "connected": false,
+    "enabled": false
+  },
+  {
+    "id": "mailchimp",
+    "name": "Mailchimp",
+    "description": "Sync your subscribers with Mailchimp to manage email campaigns and newsletters.",
+    "icon": "Mail",
+    "category": "Email Marketing",
+    "installed": true,
+    "connected": false,
+    "enabled": false
+  },
+  {
+    "id": "convertkit",
+    "name": "ConvertKit",
+    "description": "Connect ConvertKit to grow your email list and automate email sequences.",
+    "icon": "Send",
+    "category": "Email Marketing",
+    "installed": true,
+    "connected": false,
+    "enabled": false
+  },
+  {
+    "id": "google-analytics",
+    "name": "Google Analytics",
+    "description": "Integrate Google Analytics to get detailed insights into your website traffic.",
+    "icon": "BarChart3",
+    "category": "Analytics",
+    "installed": true,
+    "connected": false,
+    "enabled": false
+  },
+  {
+    "id": "hotjar",
+    "name": "Hotjar",
+    "description": "Track user behavior with heatmaps, session recordings, and feedback tools.",
+    "icon": "MousePointer",
+    "category": "Analytics",
+    "installed": true,
+    "connected": false,
+    "enabled": false
+  },
+  {
+    "id": "gen-ai-prompts",
+    "name": "Advanced AI Prompts",
+    "description": "Unlock advanced AI capabilities for content generation and SEO optimization.",
+    "icon": "Bot",
+    "category": "AI Tools",
+    "installed": true,
+    "connected": true,
+    "enabled": true
+  },
+  {
+    "id": "stripe",
+    "name": "Stripe",
+    "description": "Connect Stripe to process payments for premium content and subscriptions.",
+    "icon": "CreditCard",
+    "category": "Monetization",
+    "installed": true,
+    "connected": false,
+    "enabled": false
+  },
+  {
+    "id": "advertising",
+    "name": "Advertising",
+    "description": "Monetize your blog by displaying ads from various ad networks.",
+    "icon": "BadgeDollarSign",
+    "category": "Monetization",
+    "installed": true,
+    "connected": false,
+    "enabled": false
+  },
+  {
+    "id": "seo-tools",
+    "name": "SEO Tools",
+    "description": "Advanced SEO tools for keyword research, meta optimization, and ranking analysis.",
+    "icon": "Search",
+    "category": "Marketing",
+    "installed": true,
+    "connected": false,
+    "enabled": false
+  },
+  {
+    "id": "buffer",
+    "name": "Buffer",
+    "description": "Schedule and manage social media posts across multiple platforms.",
+    "icon": "Calendar",
+    "category": "Marketing",
+    "installed": true,
+    "connected": false,
+    "enabled": false
+  },
+  {
+    "id": "zapier",
+    "name": "Zapier",
+    "description": "Connect your blog with 5,000+ apps to automate your workflow.",
+    "icon": "Zap",
+    "category": "Marketing",
+    "installed": true,
+    "connected": false,
+    "enabled": false
+  }
+]
