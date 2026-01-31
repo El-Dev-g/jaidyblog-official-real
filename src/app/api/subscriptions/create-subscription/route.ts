@@ -1,6 +1,7 @@
 import { createClient } from '@/utils/supabase/server';
 import { stripe, PREMIUM_PRICE_ID } from '@/lib/stripe';
 import { NextResponse } from 'next/server';
+import type Stripe from 'stripe';
 
 export async function POST() {
   try {
@@ -35,15 +36,14 @@ export async function POST() {
       items: [{ price: PREMIUM_PRICE_ID }],
       payment_behavior: 'default_incomplete',
       payment_settings: { save_default_payment_method: 'on_subscription' },
-      expand: ['latest_invoice.confirmation_secret', 'pending_setup_intent'],
+      expand: ['latest_invoice.payment_intent'],
       metadata: { supabase_user_id: user.id },
     });
 
-    const invoice = subscription.latest_invoice as {
-      confirmation_secret?: { client_secret: string; type: string } | null;
-    } | null;
-
-    const clientSecret = invoice?.confirmation_secret?.client_secret;
+    // Cast to any because the property is available due to the 'expand' parameter above,
+    // but the default Stripe types don't always reflect expanded properties correctly.
+    const invoice = subscription.latest_invoice as any;
+    const clientSecret = invoice?.payment_intent?.client_secret;
 
     if (!clientSecret) {
       return NextResponse.json({ error: 'Failed to create payment intent' }, { status: 500 });

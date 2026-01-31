@@ -43,7 +43,7 @@ const paywallSchema = z.object({
   freeArticlesCount: z.coerce.number().min(0, 'Must be a non-negative number.').default(3),
   paywallMessageTitle: z.string().min(5, 'Title must be at least 5 characters.').default('Unlock Premium Content'),
   paywallMessageBody: z.string().min(10, 'Body must be at least 10 characters.').default('You have reached your limit of free articles. Subscribe for unlimited access.'),
-  paymentProvider: z.string().min(1, 'Please select a payment provider.'),
+  paymentProvider: z.string().min(1, 'Please select a payment provider.').default('stripe'),
   premiumArticles: z.array(z.string()).default([]),
 });
 
@@ -59,6 +59,9 @@ export default function PaywallPage() {
     defaultValues: {
       enabled: false,
       freeArticlesCount: 3,
+      paywallMessageTitle: 'Unlock Premium Content',
+      paywallMessageBody: 'You have reached your limit of free articles. Subscribe for unlimited access.',
+      paymentProvider: 'stripe',
       premiumArticles: [],
     },
   });
@@ -123,7 +126,17 @@ export default function PaywallPage() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+      <form
+        onSubmit={form.handleSubmit(onSubmit, (errors) => {
+          console.error('Form validation errors:', errors);
+          toast({
+            variant: 'destructive',
+            title: 'Form Error',
+            description: 'Please check the form for errors. Some required fields may be missing.',
+          });
+        })}
+        className="space-y-6"
+      >
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">

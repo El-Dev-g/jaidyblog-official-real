@@ -1,0 +1,26 @@
+
+> jaidyblog@0.1.0 dev
+> next dev --turbopack
+
+   ▲ Next.js 15.5.7 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.0.2:3000
+   - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 2s
+ ○ Compiling /subscribe ...
+ ✓ Compiled /subscribe in 13.7s
+ ⚠ Unsupported metadata themeColor is configured in metadata export in /subscribe. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+ GET /subscribe 200 in 15145ms
+ ○ Compiling /api/integrations ...
+ GET /api/integrations 200 in 3680ms
+ ⚠ Unsupported metadata themeColor is configured in metadata export in /. Please move it to viewport export instead.
+Read more: https://nextjs.org/docs/app/api-reference/functions/generate-viewport
+ GET / 200 in 3721ms
+ ✓ Compiled /api/integrations in 5.2s
+ GET /api/settings 200 in 1951ms
+ GET /api/static-pages 200 in 2146ms
+ GET /api/settings 200 in 479ms
+ GET /api/static-pages 200 in 414ms
